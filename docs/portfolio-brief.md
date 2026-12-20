@@ -1,43 +1,40 @@
 # Briefing aprovado — portfólio profissional
 
+Aprovado em 20 de dezembro de 2026. Substitui o briefing “Em camadas” de 18 de dezembro.
+
 ## Público e objetivo
 
-Recrutadores e líderes técnicos avaliando Raphael Elias para uma vaga de desenvolvimento. A página deve permitir entender rapidamente seu perfil, conhecer sua trajetória, acessar seus apps e entrar em contato. Modo da superfície: Experience, com foco na apresentação do profissional e acesso ao trabalho em catálogo separado.
+Recrutadores e líderes técnicos avaliando Raphael Elias para uma vaga de desenvolvimento; em segundo plano, empresas que procuram quem desenvolva um aplicativo. Em cerca de 30 segundos, a pessoa deve saber quem é Raphael, o que ele faz e como falar com ele. Modo da superfície: Experience, em versão mínima.
 
-## Estrutura e hierarquia
+## Ação e prova
 
-1. Apresentação: Raphael Elias, desenvolvedor full-stack, com as ações “Explorar apps” e “Entrar em contato”.
-2. Trajetória: formação e evolução técnica com base em fatos confirmados. Raphael não possui experiência profissional formal; não apresentar empregos, cargos, clientes ou resultados inventados.
-3. Sobre e tecnologias: contexto pessoal e competências em formato enxuto, preservando os fatos existentes.
-4. Artigos: acesso ao conteúdo técnico existente, com títulos legíveis e hierarquia subordinada à apresentação profissional.
-5. Contato: email e caminhos profissionais diretos.
+- Ação principal: “Entrar em contato”, já na primeira tela.
+- Ação secundária: “Ver apps”, que abre apps.raphaelelias.dev em nova aba.
+- A prova fica fora da página, no catálogo. O MaqControl aparece em uma frase, “em desenvolvimento”, com link público; o repositório é privado e não recebe link.
+- Não citar clientes, números, cargos ou resultados sem confirmação.
 
-Apps e trajetória têm destaque equivalente por meios diferentes: apps na abertura e navegação; trajetória no conteúdo central. Não duplicar projetos selecionados, cards de repositórios ou catálogo nesta página. O catálogo está publicado em apps.raphaelelias.dev; o portfólio fica em raphaelelias.dev.
+## Estrutura
 
-## Direção visual aprovada
+Faixas de ponta a ponta, alternando branco e preto:
 
-Identidade editorial minimalista do raphael-design: fundo uniforme, paleta neutra, composição tipográfica marcante, espaço generoso e poucos elementos. Apple-design orienta resposta imediata, transições discretas e continuidade das interações. Sem vidro decorativo, gradientes ornamentais ou animações que atrasem navegação.
+1. Início (branco): nome, uma frase sobre o trabalho, Entrar em contato e Ver apps.
+2. Projetos (preto): duas ou três linhas e links para o catálogo e o MaqControl.
+3. Trajetória (branco): Hoje, a formação iniciada em 2022 e os primeiros estudos.
+4. Sobre e tecnologias (preto): retrato, parágrafo curto e lista compacta de tecnologias.
+5. Blog (branco): os dois artigos mais recentes do Rapha Codes em linhas, mais o link para o blog.
+6. Contato (preto): email, LinkedIn e GitHub; fecha a página.
 
-Usar tipografia por função, com destaque serifado apenas pontual quando houver conteúdo que o justifique. A implementação deve carregar apenas as fontes efetivamente utilizadas e aproveitar os tokens, componentes e infraestrutura de tema existentes.
+Removidos: a demonstração interativa, a seção de destaque do MaqControl e o layout “Em camadas”.
 
-## Layout e interação
+## Direção visual
 
-Hierarquia clara entre identidade, atuação e ações na primeira dobra. Navegação com rótulos compreensíveis e acesso evidente aos apps. Layout adaptado a desktop e mobile, com margens confortáveis, leitura estável e controles acessíveis por teclado. Temas claro e escuro preservados; foco visível, resposta ao pressionar e respeito a movimento reduzido. Conteúdo deve permanecer visível sem depender de animação JavaScript.
+- “O padrão” de portfólio de desenvolvedor, em uma coluna, com o acabamento de brittanychiang.com e paco.me como referência.
+- Só branco e quase preto, sem cor de destaque, sem cards e sem decoração.
+- Apenas fontes sans-serif: Bricolage Grotesque (títulos), Onest (texto) e Archivo estreita (rótulos, datas e tecnologias).
+- Sem alternância de tema: as faixas já mostram claro e escuro. A navegação fixa inverte o contraste conforme a faixa.
+- Um único movimento: o nome sobe ao carregar; nada se move com movimento reduzido.
 
 ## Estados e limites
 
-- Oferecer acesso ao catálogo publicado pela abertura e navegação, com aviso acessível de abertura em nova aba.
-- Preservar carregamento e tratar ausência/falha de artigos sem comprometer apresentação e contato.
-- Confirmar datas, situação da formação e marcos antes de usá-los como fatos. O texto existente informa início da formação em 2022, não sua conclusão.
-- Não criar currículo para download sem um arquivo real fornecido.
-- Preservar Next.js, React, componentes locais, tema e serviços pertinentes. Motion já está instalado; não acrescentar uma segunda biblioteca para efeitos simples.
-
-## Alcance da próxima implementação
-
-Recompor a página principal e seus componentes de apresentação, trajetória, tecnologias, artigos, contato e navegação. Retirar a listagem de repositórios da página principal. Ajustar tokens e fontes compartilhados dentro desse escopo e revisar metadados para o domínio confirmado. Não construir nem publicar o catálogo de apps como parte deste trabalho.
-
-## Verificação prevista
-
-Inspeção em desktop e mobile, temas claro/escuro, teclado, movimento reduzido, fontes e overflow. Executar os checks pertinentes do projeto. Validar os estados de artigos e contato e verificar que nenhuma ação encaminhe a um destino apresentado como disponível sem estar pronto.
-
-Este briefing encerra o shape. Não constitui implementação nem validação visual no navegador.
+- Se os artigos não carregarem, manter o link direto para o blog.
+- Formação: apenas o início em 2022 está confirmado.

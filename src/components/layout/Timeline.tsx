@@ -1,46 +1,44 @@
+import { Reveal, RevealItem, RevealList } from "../motion/reveal";
+
+const trajectoryEntries = [
+	{
+		period: "Hoje",
+		title: "Produtos próprios e soluções para empresas",
+		text: "Desenvolvo meus próprios SaaS, a caminho da produção, e crio aplicativos para empresas. Cuido do produto por inteiro: interface, API e banco de dados.",
+	},
+	{
+		period: "Formação",
+		title: "Análise e Desenvolvimento de Sistemas",
+		text: "Graduação concluída, iniciada em 2022 para aprofundar meus conhecimentos em desenvolvimento de software.",
+	},
+	{
+		period: "O início",
+		title: "Primeiros estudos",
+		text: "Comecei a estudar programação na adolescência, por curiosidade.",
+	},
+];
+
 export default function Timeline() {
 	return (
 		<section
 			id="trajetoria"
-			className="section-grid content-section"
+			className="band"
 			aria-labelledby="trajectory-title"
 		>
-			<div className="section-intro">
-				<h2 id="trajectory-title">
-					Minha
-					<br />
-					<em>trajetória.</em>
-				</h2>
-				<p>
-					Comecei a estudar programação na adolescência e sigo aprendendo com
-					projetos pessoais.
-				</p>
-			</div>
-			<ol className="trajectory-list">
-				<li>
-					<span className="entry-meta">O início</span>
-					<h3>Primeiros estudos</h3>
-					<p>Comecei a estudar programação na adolescência, por curiosidade.</p>
-				</li>
-				<li>
-					<span className="entry-meta">2022</span>
-					<h3>Análise e Desenvolvimento de Sistemas</h3>
-					<p>
-						Em 2022, comecei minha formação em Análise e Desenvolvimento de
-						Sistemas para aprofundar meus conhecimentos em desenvolvimento de
-						software.
-					</p>
-				</li>
-				<li>
-					<span className="entry-meta">Hoje</span>
-					<h3>Projetos pessoais</h3>
-					<p>
-						Desenvolvo projetos pessoais com React, Next.js, Node.js e
-						PostgreSQL. É onde pratico a integração entre interface, APIs e
-						banco de dados, com atenção à organização do código e ao desempenho.
-					</p>
-				</li>
-			</ol>
+			<Reveal as="h2" id="trajectory-title">
+				Trajetória
+			</Reveal>
+			<RevealList as="ol" className="entry-list">
+				{trajectoryEntries.map((entry) => (
+					<RevealItem key={entry.period}>
+						<span className="row-meta">{entry.period}</span>
+						<div>
+							<h3>{entry.title}</h3>
+							<p>{entry.text}</p>
+						</div>
+					</RevealItem>
+				))}
+			</RevealList>
 		</section>
 	);
 }

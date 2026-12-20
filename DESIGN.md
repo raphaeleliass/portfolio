@@ -1,163 +1,229 @@
 ---
 name: Raphael Elias
-description: Editorial minimalism for a full-stack developer portfolio.
+description: The developer-portfolio canon executed with rigor, set on alternating full-bleed bands of white paper and near-black ink.
 colors:
-  background: "#f9f8f4"
-  foreground: "#181818"
-  secondary-text: "#62615d"
-  border: "#ddddd5"
-  muted: "#eeede7"
-  dark-background: "#000"
-  dark-foreground: "#fff"
-  dark-secondary-text: "#a8a7a2"
-  dark-border: "#393934"
-  dark-muted: "#1a1a18"
+  paper: "#ffffff"
+  ink: "#0b0b0b"
+  secondary-text: "#5e5e5e"
+  border: "#e4e4e4"
+  ink-secondary-text: "#a1a1a1"
+  ink-border: "#2a2a2a"
 typography:
   display:
-    fontFamily: "Geist, sans-serif"
-    fontSize: "clamp(3rem,6.4vw,6rem)"
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(3.75rem,13vw,6rem)"
     fontWeight: 700
-    lineHeight: 1.07
-    letterSpacing: "-.035em"
+    lineHeight: 0.95
+    letterSpacing: "-.04em"
+    fontVariation: "\"wdth\" 85"
+  closing:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(3rem,8vw,6rem)"
+    fontWeight: 600
+    lineHeight: 0.98
+    letterSpacing: "-.04em"
+    fontVariation: "\"wdth\" 85"
   headline:
-    fontFamily: "Geist, sans-serif"
-    fontSize: "clamp(2rem,3.5vw,3rem)"
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(2.25rem,4.6vw,3.5rem)"
     fontWeight: 600
-    lineHeight: 1.14
-    letterSpacing: "-.03em"
+    lineHeight: 1.05
+    letterSpacing: "-.035em"
+    fontVariation: "\"wdth\" 90"
+  row-title:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(1.25rem,2.2vw,1.625rem)"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "-.02em"
   title:
-    fontFamily: "Manrope, sans-serif"
+    fontFamily: "Bricolage Grotesque, sans-serif"
     fontSize: "1.375rem"
-    fontWeight: 600
-    lineHeight: 1.4
-    letterSpacing: "-.025em"
-  body:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "1rem"
-    lineHeight: 1.8
-  label:
-    fontFamily: "Inter, sans-serif"
-    fontSize: ".8125rem"
-  editorial:
-    fontFamily: "Instrument Serif, serif"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "-.02em"
+  lead:
+    fontFamily: "Onest, sans-serif"
+    fontSize: "clamp(1.125rem,1.6vw,1.3125rem)"
     fontWeight: 400
+    lineHeight: 1.65
+  body:
+    fontFamily: "Onest, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "Archivo, sans-serif"
+    fontSize: ".875rem"
+    fontWeight: 500
+    letterSpacing: ".04em"
+    fontFeature: "\"tnum\""
+    fontVariation: "\"wdth\" 80"
 rounded:
-  sm: ".375rem"
-  md: ".5rem"
-  lg: ".75rem"
+  focus: "2px"
   full: "9999px"
 spacing:
-  compact: ".75rem"
-  base: "1rem"
-  group: "1.5rem"
-  stack: "2rem"
-  wide: "3rem"
-  section: "5.5rem"
+  gutter: "clamp(1.5rem,5vw,4rem)"
+  band-block: "clamp(5rem,10vw,8rem)"
+  row-gap: "1.5rem"
+  list-top: "3rem"
+  label-column: "8rem"
+  measure: "64rem"
 components:
-  button-primary:
-    backgroundColor: "{colors.foreground}"
-    textColor: "{colors.background}"
+  button-solid:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
     rounded: "{rounded.full}"
-    height: "3rem"
-    padding: "0 1rem"
+    padding: "0 24px"
+    height: "48px"
+  button-solid-on-ink:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    padding: "0 24px"
+    height: "48px"
   button-outline:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.foreground}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.full}"
-    height: "3rem"
-    padding: "0 1rem"
-  button-theme:
+    padding: "0 20px"
+    height: "48px"
+  button-outline-on-ink:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
     rounded: "{rounded.full}"
-    size: "2.75rem"
-  navigation:
-    textColor: "{colors.foreground}"
-    typography: "{typography.label}"
-  article-link:
-    textColor: "{colors.foreground}"
-    padding: "0 0 1.5rem"
+    padding: "0 20px"
+    height: "48px"
+  link-row:
+    textColor: "{colors.ink}"
+    typography: "{typography.row-title}"
+    padding: "22px 0"
+  site-header:
+    textColor: "{colors.paper}"
+    typography: "{typography.body}"
+    height: "64px"
+  portrait:
+    rounded: "{rounded.full}"
+    size: "120px"
 ---
 
 # Design System: Raphael Elias
 
 ## Overview
 
-**Creative North Star: "Editorial minimalism with precise response"**
+**Creative North Star: "The Two-Ground Page"**
 
-An editorial, minimal portfolio built around confident typography, generous space, and a uniform neutral canvas. Geist gives headings their structure; Manrope identifies trajectory entries and articles; Inter keeps reading and controls clear; Instrument Serif italic adds selective emphasis.
+The page is the category standard for a developer portfolio, done with discipline: one column, little copy, links that lead somewhere else. Its single act of daring is rhythm. Full-bleed bands of white paper and near-black ink alternate from the first viewport to the last, and every element on a band inherits that band's ground, so nothing needs a second palette, a theme toggle, or a card to hold it.
 
-The approved raphael-design identity pairs with Apple-inspired immediate feedback and restrained motion. Content stays visible without JavaScript animation, while light and dark themes preserve the same hierarchy. Decorative glass and ornamental gradients are outside this visual direction.
+Three sans-serif voices carry the hierarchy instead of color: Bricolage Grotesque for the name and titles, Onest for reading, narrow uppercase Archivo for dates, technologies, and metadata. Structure comes from hairlines between list items and a fixed label column, never from boxes, fills, or shadows. Motion is soft and sparse: the name rises into place on first load, each black band widens from a rounded sheet to full bleed as it scrolls in, and content settles with a short fade as it enters view.
+
+Rejected outright: serif faces, cards and tiles, demos and screenshots, decorative imagery, accent colors, a light/dark switch.
 
 **Key Characteristics:**
-- Uniform neutral surfaces and fine separators.
-- Expressive headings with selective italic serif emphasis.
-- Open editorial grids, compact controls, and clear keyboard feedback.
+- Two grounds only, paper and ink, alternating in full-bleed bands.
+- A band reassigns the semantic variables, so every control inverts with it.
+- Three sans families with fixed, non-overlapping roles.
+- Hairline link rows as the one list pattern for projects and articles.
+- One opening moment (the name rise) and one scroll signature (the ink band widening); everything else is a quiet fade or a hover response.
+- Fixed header that takes the ground of the band beneath it, so scrolling text never shows through.
 
 ## Colors
 
-The palette is warm paper and near-black ink in light mode, with true black and white in dark mode. There is no chromatic brand accent.
-
-### Primary
-
-Foreground is the primary action fill, heading ink, focus outline, and selection background. Primary foreground resolves to the canvas color. These assignments invert through the existing theme variables.
+Pure white paper and near-black ink, nothing else; grays exist only for secondary text and hairlines.
 
 ### Neutral
+- **Paper** (#ffffff): the ground of light bands (opening, Trajetória, Blog) and the text color on ink bands.
+- **Ink** (#0b0b0b): the ground of dark bands (Projetos, Sobre, Contato), the text color on paper, the solid button fill on paper, and the skip link's fill.
+- **Quiet Gray** (#5e5e5e): secondary text on paper: section intros, hero sentence, labels, footer.
+- **Paper Hairline** (#e4e4e4): one-pixel dividers between list rows and the outline-button border on paper.
+- **Ink Gray** (#a1a1a1): secondary text on ink bands.
+- **Ink Hairline** (#2a2a2a): dividers and outline-button borders on ink bands.
 
-Background is the continuous page canvas. Secondary text supports body copy, metadata, and subdued navigation. Border separates sections without boxing them in; muted supplies quiet interactive and loading surfaces. The `dark-` frontmatter entries record the `.dark` values of those same semantic roles, not additional accents.
+### Named Rules
+**The Two Grounds Rule.** Every surface is either paper or ink. There is no tinted panel, no muted fill, and no accent color; if something needs emphasis, it gets type weight or size, not a hue.
 
-**The Semantic Theme Rule.** Use the existing semantic variables so every surface and control follows the selected theme.
+**The Band Inverts Everything Rule.** Components never hard-code paper or ink. They read `--background`, `--foreground`, `--secondary-text`, and `--border`, and `.band-ink` reassigns those four, so a button, row, or focus ring placed on an ink band inverts with no variant.
+
+**The Strict Alternation Rule.** Bands alternate paper and ink in document order, opening on paper and closing on ink. A new section takes the ground its position dictates.
 
 ## Typography
 
-Geist handles display headings and the wordmark; Manrope 600 handles trajectory and article titles; Inter handles prose, navigation, and controls. Instrument Serif is loaded only at italic weight 400 and appears in heading emphasis. No visible monospace role is established.
+**Display Font:** Bricolage Grotesque (opsz and wdth axes), sans-serif fallback. Narrowed and tightly tracked, it carries the name, section titles, and row titles.
+**Body Font:** Onest, sans-serif fallback. A calm reading face for sentences and descriptions.
+**Label Font:** Archivo (wdth axis) at 80% width, uppercase with tabular figures, for dates, technologies, project domains, and other metadata.
 
-Display, headline, title, body, and label values in frontmatter capture their implemented roles. Body sizes also step down to (.9375rem) for about/contact copy and (.875rem) for section descriptions and trajectory copy. Metadata uses (.75rem) with tabular numerals; footer and upcoming-catalog notes use (.6875rem).
+### Hierarchy
+- **Display** (700, clamp(3.75rem,13vw,6rem) below 900px and clamp(6rem,9vw,8.5rem) above, line-height 0.95, -0.04em, wdth 85): the name in the opening band only, two lines on small screens and one line on wide ones.
+- **Closing** (600, clamp(3rem,8vw,6rem), line-height 0.98, -0.04em, wdth 85): the contact question that closes the page.
+- **Headline** (600, clamp(2.25rem,4.6vw,3.5rem), line-height 1.05, -0.035em, wdth 90): section titles.
+- **Row Title** (500, clamp(1.25rem,2.2vw,1.625rem), line-height 1.3, -0.02em): project and article link rows.
+- **Title** (500, 1.375rem, line-height 1.3, -0.02em): trajectory entry headings.
+- **Lead** (400, clamp(1.125rem,1.6vw,1.3125rem), 44ch measure): the hero sentence, in secondary text color.
+- **Body** (400, 1.0625rem, line-height 1.65; section intros at 1.125rem, 58ch measure): reading text.
+- **Label** (500, 0.875rem, 0.04em, uppercase, wdth 80, tabular numbers): metadata in secondary text color.
 
-The contact headline uses `clamp(2.75rem,5.5vw,4.75rem)`, line-height (1.08), weight (600), and tracking (-.035em). At the mobile breakpoint the hero uses `clamp(2.5rem,9.2vw,3.7rem)`. Heading emphasis inherits its scale; hero emphasis relaxes tracking to (-.025em).
+### Named Rules
+**The Sans Only Rule.** No serif or slab face appears anywhere, including quotes and numerals. Three sans families are the full set.
 
-**The Selective Serif Rule.** Keep serif emphasis inside headings rather than making it the default reading face.
+**The Fixed Roles Rule.** Bricolage never sets paragraphs, Onest never sets titles, Archivo never sets anything but metadata. Hierarchy comes from which face is speaking, then from size.
 
 ## Layout
 
-Header, main, and footer share a centered container: fluid margins `clamp(24px,5vw,80px)` and a maximum content width of (1440px). Sections use an open (.8fr / 1.2fr) editorial grid with a fluid `clamp(3rem,8vw,9rem)` gap and fine top separators. Content section padding is (5.5rem) vertically. The hero starts at (6rem) and ends at (4rem); header minimum height is (104px).
+A single centered column capped at 64rem, with gutters of clamp(1.5rem,5vw,4rem); the band padding computes `max(gutter, (100% - 64rem) / 2)` so the ground runs full-bleed while content holds the column. Bands take clamp(5rem,10vw,8rem) of vertical padding. The opening band fills min(88svh,52rem) and seats the name at its base.
 
-At a maximum width of (1000px), the hero support row stacks and the section grid gap becomes (3rem). At (640px), the container becomes `calc(100% - 3rem)`, the grid becomes one column with a (2.5rem) gap, section padding becomes (3.5rem), and navigation takes its own full-width row. Header minimum height becomes (88px). Hero actions wrap; contact links wrap with email on its own line.
+Lists start 3rem below their intro. Trajectory entries, technology groups, and the About lead share an 8rem label column with a 1.5rem gap, so labels and text hold one left edge across sections. Link rows use a three-track grid (title, meta, 1.25rem arrow).
 
-Keep reading measures purposeful: hero copy (46ch), section introductions (29ch; 40ch on mobile), and trajectory copy (65ch). This is an editorial rhythm, not a uniform card grid.
+At 640px and below, label columns collapse to one track, link-row meta drops to a second line, the portrait shrinks to 6rem, and the header keeps only Projetos and Contato.
 
 ## Elevation & Depth
 
-The approved page is flat. No decorative shadows, translucent materials, or glass layers establish hierarchy. Continuous backgrounds, whitespace, fine borders, and type scale provide depth. Button focus rings are interaction feedback, not elevation.
-
-Motion uses GSAP with useGSAP and ScrollTrigger, scoped to refs and reverted on cleanup. The streamed blog owns an independent scope so its DOM is animated only after hydration. Default HTML/CSS stays fully visible without JavaScript; playback begins once fonts are ready. The focal entrance is a masked editorial title: lines rise from 110%, rotate from 2 degrees and scale from .96 to 1 with expo.out (1.35s, .14s stagger, starting at .2s). Header children enter at 0s (.8s, .18s total stagger); identity children at .12s (.9s, .08s stagger); supporting copy/actions at .48s (1s, .24s total stagger). The composition settles within 1.72s. Supporting groups below the first viewport wait for their own scroll reveal.
-
-Scroll groups reveal once at clamped top 86%, independently of subsequent scrolling: .98 to natural scale, 28px travel (16px on mobile), opacity 0 to 1, .95s expo.out and child stagger capped at .24s (.16s on mobile). Includes section introductions, trajectory entries, biography, technologies, streamed articles, contact and footer. Already-passed content stays visible on restored scroll. Keyboard focus completes its group's animation immediately. ResizeObserver refreshes trigger measurements as streamed content changes layout. Reduced motion reverts all GSAP poses and disables spatial CSS feedback.
-
-Controls use newly authored arrow exchanges (320ms), underlines (400–440ms), press inset feedback and a GSAP theme-symbol turn (.45s expo.out). Theme colors transition over 400ms. No scroll interception, pinning or persistent loops. Inline animation properties are cleared after completion.
+Flat. There are no shadows, blurs, or layered surfaces. Depth is replaced by ground changes between bands and by one-pixel hairlines between list items. The only stacking is the fixed header (z-index 20) and the skip link (z-index 50).
 
 ## Shapes
 
-Buttons are pills; the portrait is circular. Existing small, medium, and large radius tokens remain available for shared UI, but editorial content is unboxed. Section rules are (1px). Do not replace open text lists with decorative rounded cards.
+Square by default: bands, rows, and lists have no radius. Two shapes break that, both fully round: pill buttons (9999px) and the grayscale circular portrait. Focus rings carry a 2px radius. Borders are always 1px in the band's hairline color.
 
 ## Components
 
-- **Primary action:** the local Button in large size, used for contact. Its height is (3rem), text is (.875rem) at weight (500), and icon-bearing large buttons use (1rem) horizontal padding. Hover reduces the fill to 90%; pressing adds a subtle inset line.
-- **Outline action:** the same large pill with a border. The unpublished apps action is disabled, has 50% opacity, and is accompanied by a separate status note. Do not imply that its destination is available.
-- **Theme action:** the theme toggle uses the existing outline Button with a (2.75rem) square hit area, circular shape, and an accessible name.
-- **Navigation:** compact text links have (.75rem) vertical padding, hover underlines, and a distinct non-link upcoming-apps label. Preserve semantic navigation and keyboard access.
-- **Article link:** an unboxed anchor with metadata, heading, and reading cue. Its bottom rule grows from the left on hover or keyboard focus; its arrow translates (2px,-2px).
-- **Technology list:** plain wrapping text, not chips. Keep its (.625rem / 1.5rem) row/column gaps.
+### Buttons
+Pills that invert with their band.
+- **Solid** (48px tall, 24px inline padding, 0.9375rem medium Onest): foreground fill with background text; on paper that is ink on white, on an ink band white on ink. Hover drops the fill to 90% opacity. Used once per band for the primary action (Entrar em contato, Enviar um email).
+- **Outline** (48px tall, 20px inline padding when an icon is present): background fill, 1px hairline border; hover turns the border to full foreground. Carries the motion arrow when it opens a new tab.
+- **Focus**: 2px foreground outline, 4px offset.
+- **Disabled**: 50% opacity, no pointer events.
 
-Global links and buttons use a (2px) foreground outline offset by (5px). Buttons additionally carry their shared (3px) half-opacity focus ring. Keep the skip link, minimum (44px) contact-link targets, icon accessible handling, and reduced-motion overrides. No input or card primitive appears on this page; do not invent one to expand the system.
+### Link Rows (signature)
+The one list pattern, used for projects and articles. A top hairline on the list, a bottom hairline on each row, 1.375rem of block padding. Row title in Bricolage, meta in the label face, arrow at the end. Hover or focus draws a 1px underline under the title (6px offset) and slides the arrow out and a fresh one in from the lower left.
+
+### Entry List
+Trajectory entries: label column with the period, then a Title and a 58ch secondary paragraph, each entry divided by a top hairline.
+
+### Technology Groups
+A definition list on the same 8rem label column: group name as a label, technologies as a comma-joined 1.125rem line.
+
+### Site Header
+Fixed, 4rem tall, wordmark "RE" in 700 Bricolage at 1.125rem, nav links at 0.9375rem. Every link is at least 44px tall. A small script reads which band sits under the header's midline and sets `data-ground` to paper or ink, giving the header that band's solid ground and text colour. Before the script runs, it falls back to white text with `mix-blend-mode: difference`. Hover underlines at a 5px offset.
+
+### Motion Arrow
+An up-right arrow clipped in a 1em box, doubled so one exits up-right while its twin enters, 320ms on the shared ease. Static under reduced motion.
+
+### Portrait
+120px circle (96px on mobile), grayscale, seated in the label column of the About band.
 
 ## Do's and Don'ts
 
 ### Do:
-- Do use the existing semantic CSS variables for both themes.
-- Do reserve Instrument Serif italic for selective heading emphasis.
-- Do preserve visible focus, disabled states, and reduced-motion behavior.
-- Do use open lists and separators for trajectory, technologies, and articles.
+- **Do** alternate full-bleed bands of paper (#ffffff) and ink (#0b0b0b), opening on paper and closing on ink.
+- **Do** put a section on ink by adding `.band-ink` and let the semantic variables invert its controls.
+- **Do** separate list items with 1px hairlines (#e4e4e4 on paper, #2a2a2a on ink) and nothing else.
+- **Do** use Bricolage Grotesque for titles, Onest for reading, narrow uppercase Archivo for metadata.
+- **Do** keep the 8rem label column and 64rem measure so every section shares one left edge.
+- **Do** use the shared ease cubic-bezier(.16,1,.3,1) and Motion (`motion/react`, loaded through LazyMotion). Under reduced motion, keep fades and drop all movement and blur; ink bands render full bleed.
 
 ### Don't:
-- Don't add decorative glass, ornamental gradients, or navigation-delaying animation.
-- Don't turn every content group into a raised card.
-- Don't introduce accent colors or additional font families without a new visual decision.
+- **Don't** use any serif face.
+- **Don't** add cards, tiles, tinted panels, shadows, or screenshots and demos to hold content.
+- **Don't** introduce an accent color or a third ground.
+- **Don't** reintroduce a theme toggle; the bands already give both grounds.
+- **Don't** give supporting reveals blur, long durations, or their own choreography: 0.55s, a 12px rise, rows staggered 0.07s. Content in view at load waits for the name. Blur belongs only to the hero summary.
+- **Don't** put small uppercase labels above section titles; labels belong to list metadata only.
