@@ -115,7 +115,7 @@ components:
 
 The page is the category standard for a developer portfolio, done with discipline: one column, little copy, links that lead somewhere else. Its single act of daring is rhythm. Full-bleed bands of white paper and near-black ink alternate from the first viewport to the last, and every element on a band inherits that band's ground, so nothing needs a second palette, a theme toggle, or a card to hold it.
 
-Three sans-serif voices carry the hierarchy instead of color: Bricolage Grotesque for the name and titles, Onest for reading, narrow uppercase Archivo for dates, technologies, and metadata. Structure comes from hairlines between list items and a fixed label column, never from boxes, fills, or shadows. Motion happens once, when the name rises into place on first load; after that the page is still and only answers the pointer.
+Three sans-serif voices carry the hierarchy instead of color: Bricolage Grotesque for the name and titles, Onest for reading, narrow uppercase Archivo for dates, technologies, and metadata. Structure comes from hairlines between list items and a fixed label column, never from boxes, fills, or shadows. Motion is soft and sparse: the name rises into place on first load, each black band widens from a rounded sheet to full bleed as it scrolls in, and content settles with a short fade as it enters view.
 
 Rejected outright: serif faces, cards and tiles, demos and screenshots, decorative imagery, accent colors, a light/dark switch.
 
@@ -124,7 +124,7 @@ Rejected outright: serif faces, cards and tiles, demos and screenshots, decorati
 - A band reassigns the semantic variables, so every control inverts with it.
 - Three sans families with fixed, non-overlapping roles.
 - Hairline link rows as the one list pattern for projects and articles.
-- One authored motion moment; everything else is a hover response.
+- One opening moment (the name rise) and one scroll signature (the ink band widening); everything else is a quiet fade or a hover response.
 - Fixed header that takes the ground of the band beneath it, so scrolling text never shows through.
 
 ## Colors
@@ -218,12 +218,12 @@ An up-right arrow clipped in a 1em box, doubled so one exits up-right while its 
 - **Do** separate list items with 1px hairlines (#e4e4e4 on paper, #2a2a2a on ink) and nothing else.
 - **Do** use Bricolage Grotesque for titles, Onest for reading, narrow uppercase Archivo for metadata.
 - **Do** keep the 8rem label column and 64rem measure so every section shares one left edge.
-- **Do** gate all motion behind `prefers-reduced-motion: no-preference`, using the shared ease cubic-bezier(.16,1,.3,1).
+- **Do** use the shared ease cubic-bezier(.16,1,.3,1) and Motion (`motion/react`, loaded through LazyMotion). Under reduced motion, keep fades and drop all movement and blur; ink bands render full bleed.
 
 ### Don't:
 - **Don't** use any serif face.
 - **Don't** add cards, tiles, tinted panels, shadows, or screenshots and demos to hold content.
 - **Don't** introduce an accent color or a third ground.
 - **Don't** reintroduce a theme toggle; the bands already give both grounds.
-- **Don't** add scroll-triggered entrances or a second authored animation; the name rising on load is the page's only moment.
+- **Don't** give supporting reveals blur, long durations, or their own choreography: 0.55s, a 12px rise, rows staggered 0.07s. Content in view at load waits for the name. Blur belongs only to the hero summary.
 - **Don't** put small uppercase labels above section titles; labels belong to list metadata only.
