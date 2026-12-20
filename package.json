@@ -45,10 +45,5 @@
 			"biome check --write ."
 		]
 	},
-	"pnpm": {
-		"overrides": {
-			"@types/react": "19.2.2",
-			"@types/react-dom": "19.2.2"
-		}
-	}
+	"packageManager": "pnpm@11.6.0"
 }
