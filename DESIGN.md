@@ -125,7 +125,7 @@ Rejected outright: serif faces, cards and tiles, demos and screenshots, decorati
 - Three sans families with fixed, non-overlapping roles.
 - Hairline link rows as the one list pattern for projects and articles.
 - One authored motion moment; everything else is a hover response.
-- Fixed header that blends by difference to stay legible on either ground.
+- Fixed header that takes the ground of the band beneath it, so scrolling text never shows through.
 
 ## Colors
 
@@ -153,7 +153,7 @@ Pure white paper and near-black ink, nothing else; grays exist only for secondar
 **Label Font:** Archivo (wdth axis) at 80% width, uppercase with tabular figures, for dates, technologies, project domains, and other metadata.
 
 ### Hierarchy
-- **Display** (700, clamp(3.75rem,13vw,6rem), line-height 0.95, -0.04em, wdth 85): the name in the opening band only, set in two lines.
+- **Display** (700, clamp(3.75rem,13vw,6rem) below 900px and clamp(6rem,9vw,8.5rem) above, line-height 0.95, -0.04em, wdth 85): the name in the opening band only, two lines on small screens and one line on wide ones.
 - **Closing** (600, clamp(3rem,8vw,6rem), line-height 0.98, -0.04em, wdth 85): the contact question that closes the page.
 - **Headline** (600, clamp(2.25rem,4.6vw,3.5rem), line-height 1.05, -0.035em, wdth 90): section titles.
 - **Row Title** (500, clamp(1.25rem,2.2vw,1.625rem), line-height 1.3, -0.02em): project and article link rows.
@@ -202,7 +202,7 @@ Trajectory entries: label column with the period, then a Title and a 58ch second
 A definition list on the same 8rem label column: group name as a label, technologies as a comma-joined 1.125rem line.
 
 ### Site Header
-Fixed, 4rem tall, wordmark "RE" in 700 Bricolage at 1.125rem, nav links at 0.9375rem. White text with `mix-blend-mode: difference`, so it reads black over paper and white over ink without knowing which band is beneath it. Hover underlines at a 5px offset.
+Fixed, 4rem tall, wordmark "RE" in 700 Bricolage at 1.125rem, nav links at 0.9375rem. Every link is at least 44px tall. A small script reads which band sits under the header's midline and sets `data-ground` to paper or ink, giving the header that band's solid ground and text colour. Before the script runs, it falls back to white text with `mix-blend-mode: difference`. Hover underlines at a 5px offset.
 
 ### Motion Arrow
 An up-right arrow clipped in a 1em box, doubled so one exits up-right while its twin enters, 320ms on the shared ease. Static under reduced motion.
