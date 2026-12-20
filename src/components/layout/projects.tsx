@@ -3,7 +3,7 @@ import MotionArrow from "../ui/motion-arrow";
 const projectLinks = [
 	{
 		label: "Catálogo de apps",
-		detail: "apps.raphaelelias.dev",
+		detail: "4 projetos",
 		href: "https://apps.raphaelelias.dev",
 	},
 	{
@@ -22,9 +22,10 @@ export default function Projects() {
 		>
 			<h2 id="projects-title">Projetos</h2>
 			<p className="section-text">
-				Os apps que desenvolvo ficam reunidos no meu catálogo. O mais recente é
-				o MaqControl, um sistema para empresas de terraplanagem organizarem
-				máquinas, operadores e jornadas.
+				No catálogo estão o Fiscal de Bolso, que registra despesas pelo Telegram
+				por texto ou áudio, e o Jornaleiro Bot, que entrega as notícias do dia.
+				Em desenvolvimento: o MaqControl, para empresas de terraplanagem
+				organizarem máquinas, operadores e jornadas.
 			</p>
 			<ul className="link-rows">
 				{projectLinks.map((project) => (

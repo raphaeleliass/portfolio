@@ -5,9 +5,9 @@ const trajectoryEntries = [
 		text: "Desenvolvo meus próprios SaaS, a caminho da produção, e crio aplicativos para empresas. Cuido do produto por inteiro: interface, API e banco de dados.",
 	},
 	{
-		period: "2022",
+		period: "Formação",
 		title: "Análise e Desenvolvimento de Sistemas",
-		text: "Comecei a formação para aprofundar meus conhecimentos em desenvolvimento de software.",
+		text: "Graduação concluída, iniciada em 2022 para aprofundar meus conhecimentos em desenvolvimento de software.",
 	},
 	{
 		period: "O início",
