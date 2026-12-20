@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Instrument_Serif, Inter, Manrope } from "next/font/google";
+import { Archivo, Bricolage_Grotesque, Onest } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/providers";
 
-const geist = Geist({
-	variable: "--font-geist",
+// Three sans voices: display for names and titles, text for reading, a narrow label face for metadata.
+const displayFont = Bricolage_Grotesque({
+	variable: "--font-display",
 	subsets: ["latin"],
+	axes: ["opsz", "wdth"],
 });
-const manrope = Manrope({
-	variable: "--font-entity",
+const textFont = Onest({ variable: "--font-text", subsets: ["latin"] });
+const labelFont = Archivo({
+	variable: "--font-label",
 	subsets: ["latin"],
-	weight: "600",
-});
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const editorial = Instrument_Serif({
-	variable: "--font-editorial",
-	subsets: ["latin"],
-	weight: "400",
-	style: "italic",
+	axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -79,11 +74,11 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="pt-BR" suppressHydrationWarning>
+		<html lang="pt-BR">
 			<body
-				className={`${geist.variable} ${inter.variable} ${editorial.variable} ${manrope.variable} antialiased`}
+				className={`${displayFont.variable} ${textFont.variable} ${labelFont.variable} antialiased`}
 			>
-				<Providers>{children}</Providers>
+				{children}
 			</body>
 		</html>
 	);

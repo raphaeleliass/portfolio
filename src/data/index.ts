@@ -1,44 +1,21 @@
-export const technologies = [
+export const technologyGroups = [
 	{
-		title: "HTML",
+		title: "Interface",
+		technologies: [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"TypeScript",
+			"React",
+			"Next.js",
+		],
 	},
 	{
-		title: "CSS",
+		title: "Servidor",
+		technologies: ["Node.js", "Bun", "Express", "Hono"],
 	},
 	{
-		title: "JavaScript",
-	},
-	{
-		title: "TypeScript",
-	},
-	{
-		title: "React",
-	},
-	{
-		title: "Next.js",
-	},
-	{
-		title: "Express",
-	},
-	{
-		title: "Hono",
-	},
-	{
-		title: "Drizzle",
-	},
-	{
-		title: "Prisma",
-	},
-	{
-		title: "Node.js",
-	},
-	{
-		title: "Bun",
-	},
-	{
-		title: "PostgreSQL",
-	},
-	{
-		title: "SQLite",
+		title: "Banco de dados",
+		technologies: ["PostgreSQL", "SQLite", "Drizzle", "Prisma"],
 	},
 ];

@@ -1,68 +1,56 @@
 import { use } from "react";
-import PortfolioMotion from "@/components/portfolio-motion";
 import type { TypeBlogPost } from "@/types";
 import MotionArrow from "../ui/motion-arrow";
+
+const blogUrl = "https://rapha-codes.vercel.app";
+
+// "jan 2026" rather than pt-BR's "jan. de 2026": the label face is set in caps, where the extra marks read as noise.
+function formatPostMonth(isoDate: string) {
+	const date = new Date(isoDate);
+	const monthName = date
+		.toLocaleDateString("pt-BR", { month: "short" })
+		.replace(".", "");
+	return `${monthName} ${date.getFullYear()}`;
+}
+
 export default function Blog({
 	postsData,
 }: {
 	postsData: Promise<TypeBlogPost[]>;
 }) {
-	const posts = use(postsData);
+	const latestPosts = use(postsData).slice(0, 2);
 	return (
-		<PortfolioMotion>
-			<section
-				id="artigos"
-				className="section-grid content-section"
-				aria-labelledby="blog-title"
-			>
-				<div className="section-intro">
-					<h2 id="blog-title">
-						Artigos e
-						<br />
-						<em>anotações.</em>
-					</h2>
-					<p>
-						No Rapha Codes, escrevo sobre o que aprendo desenvolvendo meus
-						projetos.
-					</p>
-					<a
-						className="text-link"
-						href="https://rapha-codes.vercel.app"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Visitar o blog <MotionArrow />
+		<section id="artigos" className="band" aria-labelledby="blog-title">
+			<h2 id="blog-title">Blog</h2>
+			<p className="section-text">
+				No Rapha Codes, escrevo sobre o que aprendo desenvolvendo meus projetos.
+			</p>
+			<ul className="link-rows">
+				{latestPosts.map((post) => (
+					<li key={post.id}>
+						<a
+							href={`${blogUrl}/post/${encodeURIComponent(post.id)}`}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<span className="row-title">{post.title}</span>
+							<time className="row-meta" dateTime={post.createdAt}>
+								{formatPostMonth(post.createdAt)}
+							</time>
+							<MotionArrow />
+							<span className="sr-only"> (nova aba)</span>
+						</a>
+					</li>
+				))}
+				<li>
+					<a href={blogUrl} target="_blank" rel="noopener noreferrer">
+						<span className="row-title">Todos os artigos</span>
+						<span className="row-meta">rapha-codes.vercel.app</span>
+						<MotionArrow />
 						<span className="sr-only"> (nova aba)</span>
 					</a>
-				</div>
-				<div className="article-list">
-					{posts.length ? (
-						posts.slice(0, 2).map((item) => (
-							<a
-								className="article-link"
-								href={`https://rapha-codes.vercel.app/post/${encodeURIComponent(item.id)}`}
-								target="_blank"
-								rel="noopener noreferrer"
-								key={item.id}
-							>
-								<time dateTime={item.createdAt}>
-									{new Date(item.createdAt).toLocaleDateString("pt-BR", {
-										month: "long",
-										year: "numeric",
-									})}
-								</time>
-								<h3>{item.title}</h3>
-								<span className="text-link">
-									Ler artigo <MotionArrow />
-								</span>
-								<span className="sr-only"> (nova aba)</span>
-							</a>
-						))
-					) : (
-						<p>Você pode ler meus artigos diretamente no Rapha Codes.</p>
-					)}
-				</div>
-			</section>
-		</PortfolioMotion>
+				</li>
+			</ul>
+		</section>
 	);
 }
