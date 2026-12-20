@@ -1,6 +1,8 @@
 "use client";
 
+import * as m from "motion/react-m";
 import { useEffect, useRef } from "react";
+import { softEase } from "../motion/reveal";
 
 const sectionLinks = [
 	{ href: "#projetos", label: "Projetos" },
@@ -56,7 +58,14 @@ export default function FloatingMenu() {
 	}, []);
 
 	return (
-		<header className="site-header" ref={headerRef}>
+		<m.header
+			data-reveal
+			className="site-header"
+			ref={headerRef}
+			initial={{ opacity: 0, y: -8 }}
+			animate={{ opacity: 1, y: 0 }}
+			transition={{ duration: 0.8, ease: softEase, delay: 0.4 }}
+		>
 			<a className="wordmark" href="#inicio" aria-label="Raphael Elias, início">
 				RE
 			</a>
@@ -67,6 +76,6 @@ export default function FloatingMenu() {
 					</a>
 				))}
 			</nav>
-		</header>
+		</m.header>
 	);
 }

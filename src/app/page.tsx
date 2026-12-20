@@ -8,7 +8,7 @@ import FloatingMenu from "@/components/layout/FloatingMenu";
 import Projects from "@/components/layout/projects";
 import Skills from "@/components/layout/Skills";
 import Timeline from "@/components/layout/Timeline";
-import PortfolioMotion from "@/components/portfolio-motion";
+import MotionProvider from "@/components/motion/motion-provider";
 import { getBlogPosts } from "@/services/getBlogPosts";
 
 export const metadata: Metadata = {
@@ -56,7 +56,7 @@ export default async function Home() {
 	cacheLife("minutes");
 	const posts = getBlogPosts();
 	return (
-		<PortfolioMotion>
+		<MotionProvider>
 			<script type="application/ld+json">
 				{JSON.stringify(structuredData).replace(/</g, "\\u003c")}
 			</script>
@@ -78,6 +78,6 @@ export default async function Home() {
 				</Suspense>
 				<Contact />
 			</main>
-		</PortfolioMotion>
+		</MotionProvider>
 	);
 }

@@ -78,6 +78,13 @@ export default function RootLayout({
 			<body
 				className={`${displayFont.variable} ${textFont.variable} ${labelFont.variable} antialiased`}
 			>
+				<noscript>
+					<style>
+						{
+							"[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}"
+						}
+					</style>
+				</noscript>
 				{children}
 			</body>
 		</html>

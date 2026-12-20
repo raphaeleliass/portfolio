@@ -1,3 +1,5 @@
+import { Reveal, RevealItem, RevealList } from "../motion/reveal";
+
 const trajectoryEntries = [
 	{
 		period: "Hoje",
@@ -23,18 +25,20 @@ export default function Timeline() {
 			className="band"
 			aria-labelledby="trajectory-title"
 		>
-			<h2 id="trajectory-title">Trajetória</h2>
-			<ol className="entry-list">
+			<Reveal as="h2" id="trajectory-title">
+				Trajetória
+			</Reveal>
+			<RevealList as="ol" className="entry-list">
 				{trajectoryEntries.map((entry) => (
-					<li key={entry.period}>
+					<RevealItem key={entry.period}>
 						<span className="row-meta">{entry.period}</span>
 						<div>
 							<h3>{entry.title}</h3>
 							<p>{entry.text}</p>
 						</div>
-					</li>
+					</RevealItem>
 				))}
-			</ol>
+			</RevealList>
 		</section>
 	);
 }

@@ -1,3 +1,4 @@
+import { IntroReveal, MaskedLine } from "../motion/reveal";
 import { Button } from "../ui/button";
 import MotionArrow from "../ui/motion-arrow";
 
@@ -6,13 +7,13 @@ export default function About() {
 		<section id="inicio" className="band hero" aria-labelledby="hero-title">
 			<h1 id="hero-title">
 				<span className="title-line">
-					<span>Raphael</span>
+					<MaskedLine delay={0.1}>Raphael</MaskedLine>
 				</span>
 				<span className="title-line">
-					<span>Elias</span>
+					<MaskedLine delay={0.22}>Elias</MaskedLine>
 				</span>
 			</h1>
-			<div className="hero-summary">
+			<IntroReveal className="hero-summary" delay={0.55}>
 				<p>
 					Desenvolvedor full-stack. Crio produtos SaaS próprios e desenvolvo
 					aplicações para empresas, da interface ao banco de dados.
@@ -32,7 +33,7 @@ export default function About() {
 						</a>
 					</Button>
 				</div>
-			</div>
+			</IntroReveal>
 		</section>
 	);
 }

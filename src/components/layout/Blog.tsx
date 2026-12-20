@@ -1,5 +1,6 @@
 import { use } from "react";
 import type { TypeBlogPost } from "@/types";
+import { Reveal, RevealItem, RevealList } from "../motion/reveal";
 import MotionArrow from "../ui/motion-arrow";
 
 const blogUrl = "https://rapha-codes.vercel.app";
@@ -21,13 +22,15 @@ export default function Blog({
 	const latestPosts = use(postsData).slice(0, 2);
 	return (
 		<section id="artigos" className="band" aria-labelledby="blog-title">
-			<h2 id="blog-title">Blog</h2>
-			<p className="section-text">
+			<Reveal as="h2" id="blog-title">
+				Blog
+			</Reveal>
+			<Reveal as="p" className="section-text" delay={0.08}>
 				No Rapha Codes, escrevo sobre o que aprendo desenvolvendo meus projetos.
-			</p>
-			<ul className="link-rows">
+			</Reveal>
+			<RevealList className="link-rows">
 				{latestPosts.map((post) => (
-					<li key={post.id}>
+					<RevealItem key={post.id}>
 						<a
 							href={`${blogUrl}/post/${encodeURIComponent(post.id)}`}
 							target="_blank"
@@ -40,17 +43,17 @@ export default function Blog({
 							<MotionArrow />
 							<span className="sr-only"> (nova aba)</span>
 						</a>
-					</li>
+					</RevealItem>
 				))}
-				<li>
+				<RevealItem>
 					<a href={blogUrl} target="_blank" rel="noopener noreferrer">
 						<span className="row-title">Todos os artigos</span>
 						<span className="row-meta">rapha-codes.vercel.app</span>
 						<MotionArrow />
 						<span className="sr-only"> (nova aba)</span>
 					</a>
-				</li>
-			</ul>
+				</RevealItem>
+			</RevealList>
 		</section>
 	);
 }

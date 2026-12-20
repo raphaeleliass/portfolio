@@ -1,4 +1,5 @@
 import { ArrowUp } from "lucide-react";
+import { Reveal, RevealItem, RevealList } from "../motion/reveal";
 import MotionArrow from "../ui/motion-arrow";
 import CopyEmailButton from "./copy-email-button";
 
@@ -40,20 +41,22 @@ export default function Contact() {
 			className="band band-ink contact"
 			aria-labelledby="contact-title"
 		>
-			<h2 id="contact-title">Vamos conversar?</h2>
-			<p className="section-text">
+			<Reveal as="h2" id="contact-title">
+				Vamos conversar?
+			</Reveal>
+			<Reveal as="p" className="section-text" delay={0.08}>
 				Se você procura alguém para o time, meu currículo está no LinkedIn. Se
 				quer um aplicativo para a sua empresa, conte a ideia por email.
-			</p>
-			<div className="contact-email">
+			</Reveal>
+			<Reveal className="contact-email" delay={0.16}>
 				<a className="contact-email-address" href={`mailto:${contactEmail}`}>
 					{contactEmail}
 				</a>
 				<CopyEmailButton email={contactEmail} />
-			</div>
-			<ul className="link-rows">
+			</Reveal>
+			<RevealList className="link-rows">
 				{contactPaths.map((path) => (
-					<li key={path.label}>
+					<RevealItem key={path.label}>
 						<a
 							href={path.href}
 							{...(path.opensNewTab && {
@@ -66,9 +69,9 @@ export default function Contact() {
 							<MotionArrow />
 							{path.opensNewTab && <span className="sr-only"> (nova aba)</span>}
 						</a>
-					</li>
+					</RevealItem>
 				))}
-			</ul>
+			</RevealList>
 			<footer className="site-footer">
 				<a href="#inicio">
 					Voltar ao início <ArrowUp size={14} aria-hidden="true" />

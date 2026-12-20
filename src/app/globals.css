@@ -94,7 +94,6 @@
 .motion-arrow { display:inline-block; position:relative; overflow:hidden; width:1em; height:1em; flex-shrink:0; vertical-align:middle; }
 .motion-arrow > svg { width:100%; height:100%; display:block; stroke-width:1.7; }
 .motion-arrow > svg + svg { position:absolute; inset:0; transform:translate(-130%,130%); }
-.motion-scope { display:contents; }
 .skip-link { position:fixed; top:1rem; left:1rem; z-index:50; padding:.75rem 1rem; background:var(--ink); color:var(--paper); transform:translateY(-200%); }
 .skip-link:focus { transform:none; }
 
@@ -114,5 +113,16 @@
  .about-lead { grid-template-columns:minmax(0,1fr); }
  .portrait { width:6rem; height:6rem; }
 }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+/* The server can't know the motion preference, so its hidden state includes blur; clear it from first paint. */
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .hero-summary[data-reveal] { filter:none !important; } }
+
+/* Ink bands enter as a rounded sheet and widen to full bleed as their top travels from the
+   viewport bottom to 55% of its height, whatever the band's own height. Scroll-driven in CSS, so it is right from first paint;
+   browsers without scroll timelines, and reduced motion, get full bleed. */
+@keyframes ink-spread { from { clip-path:inset(0 4vw round 28px); } to { clip-path:inset(0 0 round 0); } }
+@supports (animation-timeline:view()) {
+ @media (prefers-reduced-motion:no-preference) {
+  .band-ink { animation:ink-spread linear both; animation-timeline:view(); animation-range:cover 0% cover 45vh; }
+ }
+}
 @media (prefers-contrast:more) { :root,.band-ink { --secondary-text:var(--foreground); --border:var(--foreground); } }

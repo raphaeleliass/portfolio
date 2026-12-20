@@ -1,3 +1,4 @@
+import { Reveal, RevealItem, RevealList } from "../motion/reveal";
 import MotionArrow from "../ui/motion-arrow";
 
 const projectLinks = [
@@ -20,25 +21,27 @@ export default function Projects() {
 			className="band band-ink"
 			aria-labelledby="projects-title"
 		>
-			<h2 id="projects-title">Projetos</h2>
-			<p className="section-text">
+			<Reveal as="h2" id="projects-title">
+				Projetos
+			</Reveal>
+			<Reveal as="p" className="section-text" delay={0.08}>
 				No catálogo estão o Fiscal de Bolso, que registra despesas pelo Telegram
 				por texto ou áudio, e o Jornaleiro Bot, que entrega as notícias do dia.
 				Em desenvolvimento: o MaqControl, para empresas de terraplanagem
 				organizarem máquinas, operadores e jornadas.
-			</p>
-			<ul className="link-rows">
+			</Reveal>
+			<RevealList className="link-rows">
 				{projectLinks.map((project) => (
-					<li key={project.href}>
+					<RevealItem key={project.href}>
 						<a href={project.href} target="_blank" rel="noopener noreferrer">
 							<span className="row-title">{project.label}</span>
 							<span className="row-meta">{project.detail}</span>
 							<MotionArrow />
 							<span className="sr-only"> (nova aba)</span>
 						</a>
-					</li>
+					</RevealItem>
 				))}
-			</ul>
+			</RevealList>
 		</section>
 	);
 }

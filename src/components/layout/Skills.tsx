@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { technologyGroups } from "@/data";
+import { Reveal, RevealItem, RevealList } from "../motion/reveal";
 
 export default function Skills() {
 	return (
 		<section id="sobre" className="band band-ink" aria-labelledby="about-title">
-			<div className="about-lead">
+			<Reveal className="about-lead">
 				<Image
 					src="https://github.com/raphaeleliass.png"
 					alt="Raphael Elias"
@@ -20,16 +21,16 @@ export default function Skills() {
 						prática full-stack e fazer parte de uma equipe de desenvolvimento.
 					</p>
 				</div>
-			</div>
+			</Reveal>
 			<h3 className="sr-only">Tecnologias que uso</h3>
-			<dl className="technology-groups">
+			<RevealList as="dl" className="technology-groups">
 				{technologyGroups.map((group) => (
-					<div key={group.title}>
+					<RevealItem as="div" key={group.title}>
 						<dt className="row-meta">{group.title}</dt>
 						<dd>{group.technologies.join(", ")}</dd>
-					</div>
+					</RevealItem>
 				))}
-			</dl>
+			</RevealList>
 		</section>
 	);
 }
