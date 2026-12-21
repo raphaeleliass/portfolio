@@ -67,7 +67,8 @@ export default function FloatingMenu() {
 			transition={{ duration: 0.8, ease: softEase, delay: 0.4 }}
 		>
 			<a className="wordmark" href="#inicio" aria-label="Raphael Elias, início">
-				RE
+				<span className="wordmark-name">Raphael Elias</span>
+				<span className="wordmark-initials">RE</span>
 			</a>
 			<nav aria-label="Navegação principal">
 				{sectionLinks.map((link) => (

@@ -202,7 +202,7 @@ Trajectory entries: label column with the period, then a Title and a 58ch second
 A definition list on the same 8rem label column: group name as a label, technologies as a comma-joined 1.125rem line.
 
 ### Site Header
-Fixed, 4rem tall, wordmark "RE" in 700 Bricolage at 1.125rem, nav links at 0.9375rem. Every link is at least 44px tall. A small script reads which band sits under the header's midline and sets `data-ground` to paper or ink, giving the header that band's solid ground and text colour. Before the script runs, it falls back to white text with `mix-blend-mode: difference`. Hover underlines at a 5px offset.
+Fixed, 4rem tall, wordmark "Raphael Elias" in 700 Bricolage at 1.125rem (it shortens to "RE" when enlarged text leaves no room), nav links at 0.9375rem. Every link is at least 44px tall. A small script reads which band sits under the header's midline and sets `data-ground` to paper or ink, giving the header that band's solid ground and text colour. Before the script runs, it falls back to white text with `mix-blend-mode: difference`. Hover underlines at a 5px offset.
 
 ### Motion Arrow
 An up-right arrow clipped in a 1em box, doubled so one exits up-right while its twin enters, 320ms on the shared ease. Static under reduced motion.

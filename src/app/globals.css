@@ -33,11 +33,16 @@
 .row-meta { font-family:var(--font-label),sans-serif; font-stretch:80%; font-size:.875rem; font-weight:500; letter-spacing:.04em; text-transform:uppercase; color:var(--secondary-text); font-variant-numeric:tabular-nums; }
 
 /* Header: takes the ground of the band beneath it (set by FloatingMenu). Before that runs, it blends by difference, reading black on paper and white on ink. */
-.site-header { --gutter:clamp(1.5rem,5vw,4rem); position:fixed; inset:0 0 auto; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:2rem; height:4rem; padding-inline:max(var(--gutter),calc((100% - 64rem) / 2)); color:#fff; mix-blend-mode:difference; }
+.site-header { --gutter:clamp(1.5rem,5vw,4rem); position:fixed; inset:0 0 auto; z-index:20; container-type:inline-size; display:flex; align-items:center; justify-content:space-between; gap:clamp(8px,2vw,2rem); height:4rem; padding-inline:max(var(--gutter),calc((100% - 64rem) / 2)); color:#fff; mix-blend-mode:difference; }
 .wordmark { font-family:var(--font-display),sans-serif; font-weight:700; font-size:1.125rem; letter-spacing:-.04em; }
 .site-header nav { display:flex; gap:clamp(1rem,2.5vw,2rem); font-size:.9375rem; }
 .site-header a { display:inline-flex; align-items:center; min-height:44px; }
-.wordmark { min-width:44px; }
+.wordmark { min-width:44px; white-space:nowrap; }
+.wordmark-initials { display:none; }
+/* Initials take over when enlarged text leaves no room for the name. */
+@container (max-width:16.5rem) { .wordmark-name { display:none; } .wordmark-initials { display:inline; } }
+/* Above 640px all five links show, so the name needs more room. */
+@media (min-width:641px) { @container (max-width:28.5rem) { .wordmark-name { display:none; } .wordmark-initials { display:inline; } } }
 .site-header a:focus-visible { outline-color:#fff; }
 .site-header[data-ground] { mix-blend-mode:normal; }
 .site-header[data-ground="paper"] { background:var(--paper); color:var(--ink); }
